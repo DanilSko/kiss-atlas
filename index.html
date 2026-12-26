@@ -78,7 +78,8 @@ const line=e=>`<article class="q${pin==e?' pin':''}"><p>${esc(e.q[0])} <mark>${e
 function list(){let L=get(S);$('count').textContent='Найдено: '+L.length;if(pin)L=[pin,...L.filter(e=>e!=pin)];$('list').innerHTML=L.slice(0,shown).map(line).join('')||'<p>Таких поцелуев в выборке нет. Уберите один из фильтров.</p>';$('more').hidden=L.length<=shown}
 function draw(){for(const k in F)$('f_'+k).value=S[k];if($('f_text').value!=S.text)$('f_text').value=S.text;map();list()}
 const set=(o,go)=>{S={...S,...o};pin=null;shown=12;draw();if(go)$('read').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-for(const k in F)$('f_'+k).onchange=e=>set({[k]:e.target.value});$('f_text').oninput=e=>set({text:e.target.value});
+const X={book:'dec',dec:'book'};  // роман целиком и десятилетие исключают друг друга
+for(const k in F)$('f_'+k).onchange=e=>set({[k]:e.target.value,...(X[k]&&e.target.value?{[X[k]]:''}:{})});$('f_text').oninput=e=>set({text:e.target.value});
 $('reset').onclick=()=>set({...S0});$('more').onclick=()=>{shown+=20;list()};
 const pick=e=>{const b=e.target.closest('[data-p]');if(b)set({place:S.place==b.dataset.p?'':b.dataset.p})};
 $('map').onclick=$('other').onclick=pick;$('map').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}};
